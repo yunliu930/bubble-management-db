@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yunliu930.github.io/bubble-management-db/sitemap.xml
