@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble Mechanism Database · 电解水气泡机制图库</title>
+<style>
+  :root {
+    --navy: #0b2545;
+    --navy-2: #123a6b;
+    --accent: #1b7f4b;
+    --accent-2: #2fa374;
+    --line: #dde5ee;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --text: #1b2733;
+    --muted: #61718a;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 28px 24px 22px;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: .5px; }
+  header p { margin: 0; color: #b9cbe3; font-size: 14px; }
+  .stats { margin-top: 14px; font-size: 13px; color: #8fb0d6; }
+  .stats b { color: #fff; font-size: 16px; }
+
+  .toolbar {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(11,37,69,.05);
+  }
+  .toolbar .wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  input[type="search"], select {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  input[type="search"] { flex: 1 1 240px; min-width: 180px; }
+  input[type="search"]:focus, select:focus { outline: 2px solid #9dc4e8; border-color: #9dc4e8; }
+  label.chk { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; }
+  .btn {
+    padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+    background: #fff; color: var(--muted); font-size: 13px; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn:hover { border-color: #9dc4e8; color: var(--navy); }
+
+  main { padding: 22px 24px 60px; }
+  .count { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(430px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11,37,69,.10); }
+  .card .thumb {
+    position: relative;
+    background: #0b2545;
+    overflow: hidden;
+  }
+  .card .thumb img { width: 100%; height: auto; display: block; }
+  .badge {
+    position: absolute; bottom: 10px; left: 10px;
+    background: rgba(11,37,69,.88); color: #fff;
+    font-size: 12px; font-weight: 700; letter-spacing: .5px;
+    padding: 3px 9px; border-radius: 6px;
+    z-index: 2;
+  }
+  .flag {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 11px; padding: 3px 8px; border-radius: 6px;
+    background: #fdf0d5; color: #8a5a00; border: 1px solid #f0dcae;
+    z-index: 2;
+  }
+  .card .body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.45; color: var(--navy); }
+  .cite { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+  .tag {
+    font-size: 11px; padding: 2px 7px; border-radius: 5px;
+    background: #eef4fb; color: #2c5585; border: 1px solid #dce8f6;
+  }
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+
+  /* ===== Modal / 详情 ===== */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(6,20,38,.72);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px; z-index: 100; backdrop-filter: blur(2px);
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 14px; max-width: 1100px; width: 100%;
+    max-height: 92vh; overflow: auto; position: relative;
+  }
+  .modal .close {
+    position: absolute; top: 12px; right: 14px; z-index: 2;
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: rgba(11,37,69,.75); color: #fff; font-size: 20px;
+    cursor: pointer; line-height: 1;
+  }
+  .modal .close:hover { background: #0b2545; }
+  .modal img.hero { width: 100%; display: block; background: #071a30; }
+  .modal .content { padding: 22px 26px 28px; }
+  .modal h2 { margin: 0 0 4px; font-size: 20px; color: var(--navy); }
+  .meta-table { width: 100%; border-collapse: collapse; margin: 16px 0 4px; font-size: 14px; }
+  .meta-table th {
+    text-align: left; width: 120px; padding: 9px 12px 9px 0;
+    vertical-align: top; color: var(--muted); font-weight: 500;
+    border-top: 1px solid var(--line);
+  }
+  .meta-table td { padding: 9px 0; border-top: 1px solid var(--line); }
+  .meta-table a { color: #1b6fc4; text-decoration: none; word-break: break-all; }
+  .meta-table a:hover { text-decoration: underline; }
+  .yes { color: #1b7f4b; font-weight: 600; }
+  .no { color: #a3552a; font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--line); background: #fff;
+    padding: 22px 24px; font-size: 12px; color: var(--muted);
+  }
+  footer .wrap p { margin: 0 0 6px; }
+  @media (max-width: 640px) {
+    header h1 { font-size: 20px; }
+    .grid { grid-template-columns: 1fr; }
+    .meta-table th { width: 88px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1 id="siteTitle">Bubble Mechanism Database</h1>
+    <p id="siteSubtitle">电解水气泡管理机制图库</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <input type="search" id="q" placeholder="搜索标题、机制、标签、期刊、DOI…" autocomplete="off">
+    <select id="catFilter"><option value="">全部类别</option></select>
+    <select id="yearFilter"><option value="">全部年份</option></select>
+    <label class="chk"><input type="checkbox" id="eleFilter"> 仅看电解验证</label>
+    <button class="btn" id="resetBtn">重置</button>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">没有匹配的条目，试试调整筛选条件。</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="copyright"></p>
+    <p>示意图为机制原理示意，非原始文献原图；箭头表示输运方向，尺寸非等比。</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <button class="close" id="closeBtn" aria-label="关闭">×</button>
+    <img class="hero" id="mImg" alt="">
+    <div class="content">
+      <h2 id="mTitle"></h2>
+      <div class="cite" id="mCite"></div>
+      <table class="meta-table">
+        <tr><th>编号</th><td id="mId"></td></tr>
+        <tr><th>机制类别</th><td id="mCat"></td></tr>
+        <tr><th>功能原理</th><td id="mPrinciple"></td></tr>
+        <tr><th>适用范围</th><td id="mScope"></td></tr>
+        <tr><th>电解验证</th><td id="mEle"></td></tr>
+        <tr><th>机制标签</th><td id="mTags"></td></tr>
+        <tr><th>来源文献</th><td id="mRef"></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="dataScript">
+{
+  "meta": {
+    "title": "Bubble Mechanism Database",
+    "subtitle": "电解水气泡管理机制图库",
+    "version": "0.2.0",
+    "updated": "2026-12-03",
+    "copyright_note": "本库所有机制示意图均由作者使用 AI 图像生成工具自主创作，图片版权归作者所有；图中机制描述基于所标注文献整理，为原理示意，非文献原图。"
+  },
+  "categories": [
+    { "id": "gas-film-channel", "name": "气膜通道" },
+    { "id": "superaerophobic-channel", "name": "超疏气开放通道" },
+    { "id": "surface-bubble-manipulation", "name": "表面气泡操控" },
+    { "id": "nucleation-control", "name": "成核调控" },
+    { "id": "detachment-control", "name": "脱附调控" },
+    { "id": "external-field", "name": "外场耦合（超声）" },
+    { "id": "electrode-architecture", "name": "电极结构调控" },
+    { "id": "operating-conditions", "name": "工况条件耦合" }
+  ],
+  "entries": [
+    {
+      "id": "BM-041",
+      "title": "预覆气膜楔形通道：气泡与气流定向输运",
+      "image": "images/BM-041.webp",
+      "journal": "ACS Applied Materials & Interfaces",
+      "year": 2019,
+      "doi": "10.1021/acsami.9b08085",
+      "category": "gas-film-channel",
+      "tags": ["拉普拉斯力", "Laplace pressure", "气膜", "gas film", "楔形通道", "wedge channel", "定向输运", "directional transport", "水下供氧"],
+      "principle": "水下半开放超亲气楔形通道中，拉普拉斯力有助于驱动气泡与气相沿通道定向输运；楔角与气泡几何会影响输运行为；预覆气膜可增强气相连通性，提升气体输运，可输运外供气泡与氧气流，实现水下供氧。",
+      "scope": "外供气泡输运与供氧；非电解产气验证。",
+      "verified_in_electrolysis": false,
+      "status": "published"
+    },
+    {
+      "id": "BM-052",
+      "title": "浓碱电解液与超声：条件耦合下的排泡",
+      "image": "images/BM-052.webp",
+      "journal": "International Journal of Hydrogen Energy",
+      "year": 2024,
+      "doi": "10.1016/j.ijhydene.2024.06.263",
+      "category": "external-field",
+      "tags": ["超声", "ultrasound", "40 kHz", "浓碱电解液", "KOH", "条件耦合", "condition coupling", "气泡脱离", "bubble detachment", "电解槽电压", "cell voltage"],
+      "principle": "在碱性水电解中，考察 40 kHz 超声场下，不同 KOH 质量分数（15%、25%、35%）与温度（30、40、50、60 ℃）对气泡生成行为和电解槽电压的影响；结果表明，气泡行为与电解槽电压均依赖于电解液浓度与温度，且不存在普适的最优条件。超声增益随条件变化，并非固定常数。",
+      "scope": "碱性电解水条件耦合研究；超声耗能须单独计入。",
+      "verified_in_electrolysis": true,
+      "status": "published"
+    },
+    {
+      "id": "BM-053",
+      "title": "平面／多孔镍电极：垂直入射声场耦合",
+      "image": "images/BM-053.webp",
+      "journal": "Ultrasonics Sonochemistry",
+      "year": 2025,
+      "doi": "10.1016/j.ultsonch.2025.107481",
+      "category": "electrode-architecture",
+      "tags": ["垂直入射声场", "normal-incidence ultrasound", "20 kHz", "580 kHz", "多孔镍电极", "porous Ni", "DHBT", "声源-电极距离", "析氢反应", "HER"],
+      "principle": "考察 KOH 电解液中析氢反应（HER）下，Cu 基底上电沉积 Ni 电极（平面电沉积 Ni 涂层或 DHBT 动态氢气泡模板电沉积多孔 Ni 涂层）在垂直入射声场与电极结构耦合下的影响。测试频率 20 kHz 和 580 kHz（分别测试），声源—电极距离为重要参数，影响声场作用强度与分布；声场可促进局部传质与气泡移除，但不具有无条件的协同效应。近距离声场可能引起电极表面局部效应（如侵蚀等），需关注表面稳定性。",
+      "scope": "垂直入射超声场与电极结构耦合评价；多孔 Ni ≠ 梯度孔电极；近距离声场可能引起表面损伤。",
+      "verified_in_electrolysis": true,
+      "status": "published"
+    }
+  ]
+}
+
+</script>
+<script>
+(function () {
+  const el = (id) => document.getElementById(id);
+  const state = { q: '', cat: '', year: '', ele: false, data: null };
+
+  // 直接 fetch 在 file:// 下会被 CORS 阻断，优先走 fetch，失败则走内联 script 标签
+  async function loadData() {
+    try {
+      const res = await fetch('data/entries.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('bad status ' + res.status);
+      return await res.json();
+    } catch (e) {
+      const node = el('dataScript');
+      if (node && node.textContent.trim()) return JSON.parse(node.textContent);
+      throw e;
+    }
+  }
+
+  function catName(id) {
+    const c = state.data.categories.find(x => x.id === id);
+    return c ? c.name : id;
+  }
+
+  function renderStats() {
+    const total = state.data.entries.length;
+    const eleOk = state.data.entries.filter(e => e.verified_in_electrolysis).length;
+    el('stats').innerHTML = `共 <b>${total}</b> 条机制 ｜ 其中电解环境已验证 <b>${eleOk}</b> 条 ｜ 更新于 ${state.data.meta.updated}`;
+  }
+
+  function buildFilters() {
+    const catSel = el('catFilter');
+    state.data.categories.forEach(c => {
+      const o = document.createElement('option');
+      o.value = c.id; o.textContent = c.name; catSel.appendChild(o);
+    });
+    const years = [...new Set(state.data.entries.map(e => e.year))].sort((a, b) => b - a);
+    const yearSel = el('yearFilter');
+    years.forEach(y => {
+      const o = document.createElement('option');
+      o.value = y; o.textContent = y; yearSel.appendChild(o);
+    });
+  }
+
+  function matches(e) {
+    if (state.cat && e.category !== state.cat) return false;
+    if (state.year && String(e.year) !== String(state.year)) return false;
+    if (state.ele && !e.verified_in_electrolysis) return false;
+    if (!state.q) return true;
+    const q = state.q.toLowerCase();
+    const hay = [
+      e.id, e.title, e.journal, String(e.year), e.doi,
+      e.principle, e.scope, catName(e.category), ...(e.tags || [])
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
+  }
+
+  function render() {
+    const list = state.data.entries.filter(matches);
+    el('count').textContent = `显示 ${list.length} / ${state.data.entries.length} 条`;
+    el('empty').style.display = list.length ? 'none' : 'block';
+    const grid = el('grid');
+    grid.innerHTML = '';
+    list.forEach(e => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.onclick = () => openDetail(e.id);
+      card.innerHTML = `
+        <div class="thumb">
+          ${e.verified_in_electrolysis ? '' : '<span class="flag">非电解验证</span>'}
+          <img src="${e.image}" alt="${e.title}" loading="lazy">
+        </div>
+        <div class="body">
+          <h3>${e.title}</h3>
+          <div class="cite">${e.journal} · ${e.year}</div>
+          <div class="tags">${(e.tags || []).slice(0, 5).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  function openDetail(id) {
+    const e = state.data.entries.find(x => x.id === id);
+    if (!e) return;
+    el('mImg').src = e.image;
+    el('mImg').alt = e.title;
+    el('mTitle').textContent = e.title;
+    el('mCite').textContent = `${e.journal} · ${e.year}`;
+    el('mId').textContent = e.id;
+    el('mCat').textContent = catName(e.category);
+    el('mPrinciple').textContent = e.principle;
+    el('mScope').textContent = e.scope;
+    el('mEle').innerHTML = e.verified_in_electrolysis
+      ? '<span class="yes">是</span>'
+      : '<span class="no">否（示意/外供气验证）</span>';
+    el('mTags').innerHTML = (e.tags || []).map(t => `<span class="tag">${t}</span>`).join(' ');
+    el('mRef').innerHTML = e.doi
+      ? `DOI: <a href="https://doi.org/${e.doi}" target="_blank" rel="noopener">${e.doi}</a>`
+      : '未提供';
+    el('overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDetail() {
+    el('overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function bind() {
+    el('q').addEventListener('input', e => { state.q = e.target.value.trim(); render(); });
+    el('catFilter').addEventListener('change', e => { state.cat = e.target.value; render(); });
+    el('yearFilter').addEventListener('change', e => { state.year = e.target.value; render(); });
+    el('eleFilter').addEventListener('change', e => { state.ele = e.target.checked; render(); });
+    el('resetBtn').addEventListener('click', () => {
+      state.q = ''; state.cat = ''; state.year = ''; state.ele = false;
+      el('q').value = ''; el('catFilter').value = ''; el('yearFilter').value = '';
+      el('eleFilter').checked = false; render();
+    });
+    el('closeBtn').addEventListener('click', closeDetail);
+    el('overlay').addEventListener('click', ev => { if (ev.target === el('overlay')) closeDetail(); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeDetail(); });
+  }
+
+  (async function init() {
+    try {
+      state.data = await loadData();
+      document.title = state.data.meta.title + ' · ' + state.data.meta.subtitle;
+      el('siteTitle').textContent = state.data.meta.title;
+      el('siteSubtitle').textContent = state.data.meta.subtitle;
+      el('copyright').textContent = state.data.meta.copyright_note;
+      renderStats(); buildFilters(); bind(); render();
+    } catch (err) {
+      el('grid').innerHTML = `<div class="empty">数据加载失败：${err.message}<br>请通过本地服务器打开，或检查 data/entries.json。</div>`;
+    }
+  })();
+})();
+</script>
+
+<script>
+// 内联数据兜底：file:// 直接打开时 fetch 会被浏览器拦截，这里同步载入一份
+(function () {
+  var script = document.getElementById('dataScript');
+  if (script && !script.textContent.trim()) {
+    // 若浏览器未加载外部 JSON，则由下方 fetch 逻辑统一处理并给出提示
+  }
+})();
+</script>
+
+</body>
+</html>

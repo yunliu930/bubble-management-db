@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Bubble Mechanism Database",
+    "subtitle": "电解水气泡管理机制图库",
+    "version": "0.2.0",
+    "updated": "2026-12-03",
+    "copyright_note": "本库所有机制示意图均由作者使用 AI 图像生成工具自主创作，图片版权归作者所有；图中机制描述基于所标注文献整理，为原理示意，非文献原图。"
+  },
+  "categories": [
+    { "id": "gas-film-channel", "name": "气膜通道" },
+    { "id": "superaerophobic-channel", "name": "超疏气开放通道" },
+    { "id": "surface-bubble-manipulation", "name": "表面气泡操控" },
+    { "id": "nucleation-control", "name": "成核调控" },
+    { "id": "detachment-control", "name": "脱附调控" },
+    { "id": "external-field", "name": "外场耦合（超声）" },
+    { "id": "electrode-architecture", "name": "电极结构调控" },
+    { "id": "operating-conditions", "name": "工况条件耦合" }
+  ],
+  "entries": [
+    {
+      "id": "BM-041",
+      "title": "预覆气膜楔形通道：气泡与气流定向输运",
+      "image": "images/BM-041.webp",
+      "journal": "ACS Applied Materials & Interfaces",
+      "year": 2019,
+      "doi": "10.1021/acsami.9b08085",
+      "category": "gas-film-channel",
+      "tags": ["拉普拉斯力", "Laplace pressure", "气膜", "gas film", "楔形通道", "wedge channel", "定向输运", "directional transport", "水下供氧"],
+      "principle": "水下半开放超亲气楔形通道中，拉普拉斯力有助于驱动气泡与气相沿通道定向输运；楔角与气泡几何会影响输运行为；预覆气膜可增强气相连通性，提升气体输运，可输运外供气泡与氧气流，实现水下供氧。",
+      "scope": "外供气泡输运与供氧；非电解产气验证。",
+      "verified_in_electrolysis": false,
+      "status": "published"
+    },
+    {
+      "id": "BM-052",
+      "title": "浓碱电解液与超声：条件耦合下的排泡",
+      "image": "images/BM-052.webp",
+      "journal": "International Journal of Hydrogen Energy",
+      "year": 2024,
+      "doi": "10.1016/j.ijhydene.2024.06.263",
+      "category": "external-field",
+      "tags": ["超声", "ultrasound", "40 kHz", "浓碱电解液", "KOH", "条件耦合", "condition coupling", "气泡脱离", "bubble detachment", "电解槽电压", "cell voltage"],
+      "principle": "在碱性水电解中，考察 40 kHz 超声场下，不同 KOH 质量分数（15%、25%、35%）与温度（30、40、50、60 ℃）对气泡生成行为和电解槽电压的影响；结果表明，气泡行为与电解槽电压均依赖于电解液浓度与温度，且不存在普适的最优条件。超声增益随条件变化，并非固定常数。",
+      "scope": "碱性电解水条件耦合研究；超声耗能须单独计入。",
+      "verified_in_electrolysis": true,
+      "status": "published"
+    },
+    {
+      "id": "BM-053",
+      "title": "平面／多孔镍电极：垂直入射声场耦合",
+      "image": "images/BM-053.webp",
+      "journal": "Ultrasonics Sonochemistry",
+      "year": 2025,
+      "doi": "10.1016/j.ultsonch.2025.107481",
+      "category": "electrode-architecture",
+      "tags": ["垂直入射声场", "normal-incidence ultrasound", "20 kHz", "580 kHz", "多孔镍电极", "porous Ni", "DHBT", "声源-电极距离", "析氢反应", "HER"],
+      "principle": "考察 KOH 电解液中析氢反应（HER）下，Cu 基底上电沉积 Ni 电极（平面电沉积 Ni 涂层或 DHBT 动态氢气泡模板电沉积多孔 Ni 涂层）在垂直入射声场与电极结构耦合下的影响。测试频率 20 kHz 和 580 kHz（分别测试），声源—电极距离为重要参数，影响声场作用强度与分布；声场可促进局部传质与气泡移除，但不具有无条件的协同效应。近距离声场可能引起电极表面局部效应（如侵蚀等），需关注表面稳定性。",
+      "scope": "垂直入射超声场与电极结构耦合评价；多孔 Ni ≠ 梯度孔电极；近距离声场可能引起表面损伤。",
+      "verified_in_electrolysis": true,
+      "status": "published"
+    }
+  ]
+}
