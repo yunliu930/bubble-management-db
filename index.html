@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bubble Management Database · 电解水气泡管理机制图库 | Gas Bubble Evolution, Detachment & Transport in Water Electrolysis</title>
-<meta name="description" content="电解水气泡管理机制数据库，收录 96 项气泡演化与排泡机制原理图，涵盖气泡成核成泡、黏附与脱附、气泡聚并与破碎、气膜与通道输运、Janus 膜、多孔电极、流场结构、超声与磁场外场调控等方向，附期刊、年份与 DOI 出处。A curated database of gas bubble management mechanisms in water electrolysis: nucleation, growth, detachment, coalescence, transport, and removal strategies, with journal sources and DOIs.">
+<meta name="description" content="电解水气泡管理机制数据库，收录 138 项气泡演化与排泡机制原理图，涵盖气泡成核成泡、黏附与脱附、气泡聚并与破碎、气膜与通道输运、Janus 膜、多孔电极、流场结构、超声与磁场外场调控等方向，附期刊、年份与 DOI 出处。A curated database of gas bubble management mechanisms in water electrolysis: nucleation, growth, detachment, coalescence, transport, and removal strategies, with journal sources and DOIs.">
 <meta name="keywords" content="气泡管理,电解水,析氢,析氧,气泡脱附,气泡成核,超疏气,超亲气,Janus膜,多孔电极,流场,超声,磁场,气泡输运,bubble management,gas bubble,water electrolysis,hydrogen evolution,oxygen evolution,bubble detachment,bubble nucleation,superaerophobic,superaerophilic,Janus membrane,porous electrode,PTL,flow field,ultrasound,magnetic field,bubble transport,electrocatalysis,bubble removal">
 <meta name="author" content="yunliu930">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://yunliu930.github.io/bubble-management-db/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bubble Management Database · 电解水气泡管理机制图库">
-<meta property="og:description" content="收录 96 项电解水气泡管理机制原理图，涵盖成核、脱附、聚并、输运与外场调控，附期刊、年份与 DOI。">
+<meta property="og:description" content="收录 138 项电解水气泡管理机制原理图，涵盖成核、脱附、聚并、输运与外场调控，附期刊、年份与 DOI。">
 <meta property="og:url" content="https://yunliu930.github.io/bubble-management-db/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Bubble Management Database">
@@ -246,7 +246,7 @@
   "@type": "Dataset",
   "name": "Bubble Management Database",
   "alternateName": "电解水气泡管理机制图库",
-  "description": "电解水气泡管理机制数据库，收录 96 项气泡演化与排泡机制原理图，涵盖气泡成核、黏附与脱附、聚并与破碎、气膜与通道输运、Janus 膜、多孔电极、流场结构、超声与磁场外场调控等方向。A curated database of 96 gas bubble management mechanisms in water electrolysis.",
+  "description": "电解水气泡管理机制数据库，收录 138 项气泡演化与排泡机制原理图，涵盖气泡成核、黏附与脱附、聚并与破碎、气膜与通道输运、Janus 膜、多孔电极、流场结构、超声与磁场外场调控等方向。A curated database of 96 gas bubble management mechanisms in water electrolysis.",
   "url": "https://yunliu930.github.io/bubble-management-db/",
   "license": "https://creativecommons.org/licenses/by-nc/4.0/",
   "creator": { "@type": "Person", "name": "yunliu930", "url": "https://github.com/yunliu930" },
@@ -262,8 +262,8 @@
  "meta": {
   "title": "Bubble Management Database",
   "subtitle": "电解水气泡管理机制图库",
-  "version": "1.1.0",
-  "updated": "2026-12-03",
+  "version": "1.2.0",
+  "updated": "2026-12-17",
   "copyright_note": "本库所有机制示意图均由作者使用 AI 图像生成工具自主创作，图片版权归作者所有；图中机制描述基于所标注文献整理，为原理示意，非文献原图。"
  },
  "categories": [
@@ -308,8 +308,20 @@
    "name": "磁场与外场调控"
   },
   {
+   "id": "纳米气泡与成核",
+   "name": "纳米气泡与成核"
+  },
+  {
    "id": "综述与框架",
    "name": "综述与框架"
+  },
+  {
+   "id": "表征与诊断方法",
+   "name": "表征与诊断方法"
+  },
+  {
+   "id": "重力与空间环境",
+   "name": "重力与空间环境"
   }
  ],
  "entries": [
@@ -1755,6 +1767,357 @@
    "scope": "范围：碱性电解；侧面孔隙行为与性能关联",
    "notes": "特定构型下聚并促进离壁",
    "category": "孔结构电极"
+  },
+  {
+   "id": "BM-115",
+   "title": "氢气临界成核：尺寸、速率与能垒",
+   "section": "实验机制卡",
+   "image": "images/BM-115.webp",
+   "journal": "JACS",
+   "year": 2018,
+   "doi": "10.1021/jacs.7b13457",
+   "principle": "溶解氢积累 → 随机等待 → 气泡成核；恒电流阶跃，监测电位突变，统计诱导时间，重复测量获得成核速率；结合经典成核理论分析临界尺寸、成核速率、活化能",
+   "scope": "主线：过饱和—随机成核—电化学响应；定位：成核基础研究，非新型排泡结构",
+   "notes": "",
+   "category": "纳米气泡与成核"
+  },
+  {
+   "id": "BM-116",
+   "title": "电生纳米气泡：成核路径与稳态机制",
+   "section": "分子模拟机制卡",
+   "image": "images/BM-116.webp",
+   "journal": "JACS",
+   "year": 2019,
+   "doi": "10.1021/jacs.9b04479",
+   "principle": "诱导阶段（溶解气体逐渐富集）→ 稳态阶段（形成并维持附着纳米气泡）；产气与扩散竞争，暴露区域持续产气",
+   "scope": "核心：成核路径与界面约束共同决定气泡状态；定位：分子尺度模型，非实验电极结构",
+   "notes": "电化学产气算法 → 分子模拟 → 成核路径与稳态分析",
+   "category": "纳米气泡与成核"
+  },
+  {
+   "id": "BM-117",
+   "title": "以噪声为数据：纳米气泡成核信息提取",
+   "section": "方法评述卡",
+   "image": "images/BM-117.webp",
+   "journal": "ACS Nano",
+   "year": 2019,
+   "doi": "10.1021/acsnano.9b03348",
+   "principle": "单纳米气泡事件 → 重复单事件测量 → 物理单事件的统计与分析（诱导时间统计、成核概率分析、模型与假设检验）；恒电流监测电位响应；扫描电位统计成核事件",
+   "scope": "主线：单事件—统计分布—成核信息；定位：方法评述，不代表独立的新型实验装置",
+   "notes": "",
+   "category": "表征与诊断方法"
+  },
+  {
+   "id": "BM-118",
+   "title": "高电流密度碱性电解中的纳米气泡覆盖",
+   "section": "实验表征卡",
+   "image": "images/BM-118.webp",
+   "journal": "Nano Letters",
+   "year": 2024,
+   "doi": "10.1021/acs.nanolett.4c03657",
+   "principle": "同步表征 GISAXS × 光学显微 × 电化学；微米气泡出现后，电极表面仍有大量纳米气泡覆盖",
+   "scope": "",
+   "notes": "",
+   "category": "表征与诊断方法"
+  },
+  {
+   "id": "BM-119",
+   "title": "凸形纳米电极促进气泡脱附",
+   "section": "分子模拟卡",
+   "image": "images/BM-119.webp",
+   "journal": "ACS Nano",
+   "year": 2025,
+   "doi": "10.1021/acsnano.5c00703",
+   "principle": "平面纳米电极：活性面受遮蔽，接触线钉扎；凸形纳米电极：活性面重新暴露，气泡脱附；当产气速率超过扩散逸出极限时，气泡可持续长大并脱附",
+   "scope": "分子动力学模拟 · 实验支持",
+   "notes": "",
+   "category": "气泡粘附与脱附"
+  },
+  {
+   "id": "BM-120",
+   "title": "表面气泡聚并诱导自推进脱附",
+   "section": "关联机制卡",
+   "image": "images/BM-120.webp",
+   "journal": "Physical Review Letters",
+   "year": 2021,
+   "doi": "10.1103/PhysRevLett.127.235501",
+   "principle": "过氧化氢催化分解 → 氧气泡在微孔边缘钉扎 → 聚并释放表面能 → 跳离表面或仍然附着",
+   "scope": "非电解水体系",
+   "notes": "聚并后的气泡能否跳离，取决于能量释放与耗散的竞争。",
+   "category": "气泡演化与聚并"
+  },
+  {
+   "id": "BM-121",
+   "title": "表面纳米气泡聚并后为何跳离？",
+   "section": "模拟与理论卡",
+   "image": "images/BM-121.webp",
+   "journal": "Physical Review Letters",
+   "year": 2025,
+   "doi": "10.1103/s5pj-vmq8",
+   "principle": "分子动力学模拟 · 连续介质模拟 · 理论分析 → 相邻纳米气泡 → 聚并与膨胀（压力能释放） → 跳离表面",
+   "scope": "",
+   "notes": "接触角足够大时，聚并膨胀释放的压力能可驱动纳米气泡跳离。",
+   "category": "纳米气泡与成核"
+  },
+  {
+   "id": "BM-122",
+   "title": "水-空气纳米界面的单分子荧光成像",
+   "section": "表征方法卡",
+   "image": "images/BM-122.webp",
+   "journal": "Chemical Science",
+   "year": 2025,
+   "doi": "10.1039/D5SC00189G",
+   "principle": "记录带电染料分子与界面的碰撞，分析曲率对碰撞频率的影响",
+   "scope": "Janus纳米孔电极（疏水金表面、空气、水溶液、荧光探针）；电化学调控曲率（纳米液滴、内凹界面）",
+   "notes": "",
+   "category": "表征与诊断方法"
+  },
+  {
+   "id": "BM-123",
+   "title": "析氢初期纳米气泡的钉扎与隆起",
+   "section": "实验机制卡",
+   "image": "images/BM-123.webp",
+   "journal": "Energy & Environmental Science",
+   "year": 2023,
+   "doi": "10.1039/D2EE04143J",
+   "principle": "原位电化学表面等离激元共振成像 × 原子力显微镜 → 扁平初生 → 足迹扩展（三相接触线近似钉扎） → 钉扎后隆起（高度增加）",
+   "scope": "",
+   "notes": "覆盖率趋于稳定后，纳米气泡仍可增高，接触角随之增大。",
+   "category": "纳米气泡与成核"
+  },
+  {
+   "id": "BM-124",
+   "title": "纳米阵列强化气泡诱导的局部流动",
+   "section": "模拟与实验卡",
+   "image": "images/BM-124.webp",
+   "journal": "Advanced Materials",
+   "year": 2023,
+   "doi": "10.1002/adma.202307017",
+   "principle": "相场模拟·方柱阵列／实验验证（铁镍硫化物纳米阵列） → 阵列间隙中的液流 → 局部剪切 → 成熟气泡脱离",
+   "scope": "",
+   "notes": "大气泡脱离带动电解液穿过阵列间隙，促进邻近小气泡脱附。",
+   "category": "孔结构电极"
+  },
+  {
+   "id": "BM-125",
+   "title": "镍纳米锥促进碱性电解排泡",
+   "section": "结构实验卡",
+   "image": "images/BM-125.webp",
+   "journal": "Advanced Energy Materials",
+   "year": 2023,
+   "doi": "10.1002/aenm.202302073",
+   "principle": "未改性镍表面气泡滞留 → 镍纳米锥表面水下超疏气 → 小气泡脱离",
+   "scope": "镍纳米锥使气泡在较小尺寸下脱离，减少电极表面遮蔽",
+   "notes": "底部展示结构：镍箔、泡沫镍、3D打印镍晶格。概念示意，未按比例绘制。",
+   "category": "界面与膜结构"
+  },
+  {
+   "id": "BM-126",
+   "title": "倾角调控析氢气泡的面内输运",
+   "section": "结构实验卡",
+   "image": "images/BM-126.webp",
+   "journal": "Advanced Energy Materials",
+   "year": 2026,
+   "doi": "10.1002/aenm.71032",
+   "principle": "镍丝模型实验（45°）：浮力引导气泡沿丝面移动；斜孔镍电极(APNE)：利用开放斜孔形成面内气泡流",
+   "scope": "调整电极局部倾角，利用浮力引导气泡沿电极面内排出",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "气泡粘附与脱附"
+  },
+  {
+   "id": "BM-127",
+   "title": "表面应变调控镍钼阴极排氢",
+   "section": "实验机制卡",
+   "image": "images/BM-127.webp",
+   "journal": "Advanced Energy Materials",
+   "year": 2026,
+   "doi": "10.1002/aenm.71545",
+   "principle": "磷酸钾缓冲液 · pH 7.0。常规NiMo（规则晶格）气泡滞留 → 表面应变s-NiMo（近表层晶格畸变）电解液补充 → 小气泡提前脱离",
+   "scope": "本征析氢动力学相近，表面应变使氢气泡更小、驻留时间更短",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "气泡粘附与脱附"
+  },
+  {
+   "id": "BM-128",
+   "title": "用界面黏附功表征气泡传质",
+   "section": "表征方法卡",
+   "image": "images/BM-128.webp",
+   "journal": "Advanced Materials",
+   "year": 2026,
+   "doi": "10.1002/adma.74725",
+   "principle": "空气中测量AFM球形探针获得界面黏附功ΔGad → 对应电解液中析氢（垂直异相MoS₂）液体更新与气泡脱离",
+   "scope": "在该材料体系中，较高的界面黏附功对应更强的电解液亲和力和更弱的气泡黏附。",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "表征与诊断方法"
+  },
+  {
+   "id": "BM-129",
+   "title": "埃洛石涂层协同调控离子环境与排泡",
+   "section": "结构实验卡",
+   "image": "images/BM-129.webp",
+   "journal": "Advanced Materials",
+   "year": 2026,
+   "doi": "10.1002/adma.202515325",
+   "principle": "泡沫镍基底 · 1 M KOH。阴极析氢：阳离子修饰剂促进水分子极化 → H₂脱离；阳极析氧：阴离子修饰剂提高OH⁻可用性 → O₂脱离",
+   "scope": "超疏气涂层促进气泡脱离，两种修饰剂分别改善析氢与析氧的界面环境",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "气泡粘附与脱附"
+  },
+  {
+   "id": "BM-130",
+   "title": "超疏气氮化钛纳米线促进析氢排泡",
+   "section": "结构实验卡",
+   "image": "images/BM-130.webp",
+   "journal": "Nano Letters",
+   "year": 2026,
+   "doi": "10.1021/acs.nanolett.5c06024",
+   "principle": "导电纳米线支撑铂催化剂，超疏气界面促进氢气泡定向移除",
+   "scope": "酸性与碱性析氢 · PEM电解槽阴极",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "气泡粘附与脱附"
+  },
+  {
+   "id": "BM-131",
+   "title": "3D打印镍电极协同调控脱泡与输运",
+   "section": "模拟与实验卡",
+   "image": "images/BM-131.webp",
+   "journal": "ACS Applied Materials & Interfaces",
+   "year": 2025,
+   "doi": "10.1021/acsami.4c21798",
+   "principle": "表面粗糙度影响气泡脱附，有序流道减少脱附后的气泡滞留",
+   "scope": "可视化实验 × 计算流体力学模拟",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "其他机制"
+  },
+  {
+   "id": "BM-132",
+   "title": "选择性活化与网格微通道协同排氧",
+   "section": "结构实验卡",
+   "image": "images/BM-132.webp",
+   "journal": "Small",
+   "year": 2026,
+   "doi": "10.1002/smll.202514902",
+   "principle": "活性分区调控产气位置，网格微通道引导排氧与补液",
+   "scope": "微铣削 · PTFE涂覆 · NiFe电沉积",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "孔结构电极"
+  },
+  {
+   "id": "BM-133",
+   "title": "倒置硅微线阵列上的氢气泡与微对流",
+   "section": "实验机制卡",
+   "image": "images/BM-133.webp",
+   "journal": "Energy & Environmental Science",
+   "year": 2020,
+   "doi": "10.1039/D0EE00356E",
+   "principle": "倒置时，微线阵列上小气泡的生长与聚并仍能增强局部传质",
+   "scope": "倒置析氢阴极 · 0.50 M H₂SO₄",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "孔结构电极"
+  },
+  {
+   "id": "BM-134",
+   "title": "PEM电解槽的梯度孔钛扩散层",
+   "section": "结构实验卡",
+   "image": "images/BM-134.webp",
+   "journal": "Energy & Environmental Science",
+   "year": 2017,
+   "doi": "10.1039/C7EE01240C",
+   "principle": "电极侧细孔改善界面接触，双极板侧粗孔为气液输运提供通路",
+   "scope": "真空等离子喷涂制备多孔钛层",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "孔结构电极"
+  },
+  {
+   "id": "BM-135",
+   "title": "超亲水多孔钛层的角隅流补水",
+   "section": "实验机制卡",
+   "image": "images/BM-135.webp",
+   "journal": "Cell Reports Physical Science",
+   "year": 2021,
+   "doi": "10.1016/j.xcrp.2021.100580",
+   "principle": "水沿颗粒接触处的角隅先行铺展，改善供水并降低气相饱和度",
+   "scope": "排氧、超亲水钛颗粒、阳极催化层、毛细驱动角隅流、孔隙中心气相",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "孔结构电极"
+  },
+  {
+   "id": "BM-136",
+   "title": "图案化钛毡引导水氧分路输运",
+   "section": "实验与模拟卡",
+   "image": "images/BM-136.webp",
+   "journal": "Cell Reports Physical Science",
+   "year": 2025,
+   "doi": "10.1016/j.xcrp.2025.102433",
+   "principle": "表面润湿分区限制气泡长大，促进气泡脱离与液态水补给",
+   "scope": "液态水补给、氧气泡脱离、PTFE疏水区、钛纤维网络、阳极催化层、激光加工·局部疏水处理、亲水区",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "孔结构电极"
+  },
+  {
+   "id": "BM-137",
+   "title": "润湿分区如何改变阳极孔网中的气体分布",
+   "section": "数值模拟卡",
+   "image": "images/BM-137.webp",
+   "journal": "ACS Applied Materials & Interfaces",
+   "year": 2025,
+   "doi": "10.1021/acsami.5c07788",
+   "principle": "改变疏水区宽度和占比，可调节气体入侵路径与孔网气相饱和度",
+   "scope": "三维双尺度孔网模型；亲水区与疏水区、水相、气相；多孔传输层PTL、层间界面、催化层CL",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "气泡粘附与脱附"
+  },
+  {
+   "id": "BM-138",
+   "title": "双尺度阴离子交换膜与催化层耦合",
+   "section": "结构实验卡",
+   "image": "images/BM-138.webp",
+   "journal": "Advanced Materials",
+   "year": 2026,
+   "doi": "10.1002/adma.202521844",
+   "principle": "膜内连通通道促进离子传导，表面微纳纹理增强催化层附着",
+   "scope": "催化层、仿生压印纹理、膜内离子通道、OH⁻传导",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "界面与膜结构"
+  },
+  {
+   "id": "BM-139",
+   "title": "开放式碳纤维刷引导氢气泡输运",
+   "section": "结构实验卡",
+   "image": "images/BM-139.webp",
+   "journal": "Chemical Engineering Journal",
+   "year": 2021,
+   "doi": "10.1016/j.cej.2020.127159",
+   "principle": "开放刷状结构为氢气泡提供排出路径，促进内部活性位点的离子补给",
+   "scope": "氢气泡排出、碳纤维束、MoS₂纳米片、电解液补充、绞合钛丝",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "孔结构电极"
+  },
+  {
+   "id": "BM-140",
+   "title": "重力变化对电解析氧的影响",
+   "section": "变重力实验卡",
+   "image": "images/BM-140.webp",
+   "journal": "Nature Communications",
+   "year": 2022,
+   "doi": "10.1038/s41467-022-28147-5",
+   "principle": "实验重力范围0.166 g至8 g → 地球重力1 g（气泡脱离） vs 模拟月球重力0.166 g（浮力减弱、气泡覆盖增加） → 该实验体系中，模拟月球重力下的产氧量比地球重力下低约11%",
+   "scope": "",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "重力与空间环境"
+  },
+  {
+   "id": "BM-141",
+   "title": "低重力环境下的电解与气液分离",
+   "section": "综述卡",
+   "image": "images/BM-141.webp",
+   "journal": "npj Microgravity",
+   "year": 2022,
+   "doi": "10.1038/s41526-022-00239-y",
+   "principle": "电解技术（PEM电解、碱性电解：电极、隔膜） → 界面挑战（浮力减弱、气泡滞留、气液分离困难） → 应用场景（生命保障、原位资源利用）",
+   "scope": "低重力削弱浮力排泡作用，电解系统需要可靠的传质与气液分离方案",
+   "notes": "概念示意，未按比例绘制。",
+   "category": "重力与空间环境"
   }
  ]
 }
